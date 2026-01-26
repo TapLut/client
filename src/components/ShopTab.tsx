@@ -71,8 +71,8 @@ export function ShopTab({ gameState, updateGameState, onGoHome }: ShopTabProps) 
       </div>
 
       {/* Info Card - Liquid Glass */}
-      <div className="relative bg-white/[0.08] backdrop-blur-xl border border-white/[0.12] rounded-3xl p-4 shadow-sm overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-400/[0.06] to-transparent"></div>
+      <div className="relative bg-white/8 backdrop-blur-xl border border-white/12 rounded-3xl p-4 shadow-sm overflow-hidden">
+        <div className="absolute inset-0 bg-linear-to-br from-blue-400/6 to-transparent"></div>
         <div className="relative z-10 flex items-start gap-3">
           <span className="text-2xl">💡</span>
           <div className="text-sm">
@@ -99,12 +99,12 @@ export function ShopTab({ gameState, updateGameState, onGoHome }: ShopTabProps) 
           return (
             <div
               key={upgrade.id}
-              className="relative bg-white/[0.08] backdrop-blur-xl rounded-3xl p-4 border border-white/[0.12] shadow-sm hover:bg-white/[0.10] transition-all"
+              className="relative bg-white/8 backdrop-blur-xl rounded-3xl p-4 border border-white/12 shadow-sm hover:bg-white/10 transition-all"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-white/[0.05] to-transparent rounded-3xl"></div>
+              <div className="absolute inset-0 bg-linear-to-br from-white/5 to-transparent rounded-3xl"></div>
               <div className="relative z-10 flex gap-4">
                 {/* Icon */}
-                <div className="w-16 h-16 bg-white/[0.12] backdrop-blur-xl border border-white/[0.15] rounded-2xl flex items-center justify-center text-4xl flex-shrink-0 shadow-sm">
+                <div className="w-16 h-16 bg-white/12 backdrop-blur-xl border border-white/15 rounded-2xl flex items-center justify-center text-4xl flex-shrink-0 shadow-sm">
                   {upgrade.icon}
                 </div>
 
@@ -115,7 +115,7 @@ export function ShopTab({ gameState, updateGameState, onGoHome }: ShopTabProps) 
                       <h3 className="font-semibold text-lg text-white/95">{upgrade.name}</h3>
                       <p className="text-sm text-white/50">{upgrade.description}</p>
                     </div>
-                    <span className="text-xs px-3 py-1.5 bg-white/[0.12] backdrop-blur-xl border border-white/[0.15] rounded-full text-white/80 font-semibold whitespace-nowrap ml-2">
+                    <span className="text-xs px-3 py-1.5 bg-white/12 backdrop-blur-xl border border-white/15 rounded-full text-white/80 font-semibold whitespace-nowrap ml-2">
                       LV {upgrade.currentLevel}
                     </span>
                   </div>
@@ -148,14 +148,14 @@ export function ShopTab({ gameState, updateGameState, onGoHome }: ShopTabProps) 
                       className={`relative px-6 py-3 rounded-2xl font-semibold text-base transition-all overflow-hidden ${
                         canAfford
                           ? 'text-white shadow-md active:scale-95'
-                          : 'bg-white/[0.05] backdrop-blur-xl text-white/30 cursor-not-allowed border border-white/[0.08]'
+                          : 'bg-white/5 backdrop-blur-xl text-white/30 cursor-not-allowed border border-white/8'
                       }`}
                     >
                       {canAfford && (
                         <>
-                          <div className="absolute inset-0 bg-gradient-to-r from-[#A6B1E1] to-[#6B7BBE]"></div>
-                          <div className="absolute inset-0 bg-white/[0.12] backdrop-blur-sm"></div>
-                          <div className="absolute inset-0 bg-gradient-to-t from-transparent to-white/[0.08]"></div>
+                          <div className="absolute inset-0 bg-linear-to-r from-[#A6B1E1] to-[#6B7BBE]"></div>
+                          <div className="absolute inset-0 bg-white/12 backdrop-blur-sm"></div>
+                          <div className="absolute inset-0 bg-linear-to-t from-transparent to-white/8"></div>
                         </>
                       )}
                       <span className="relative z-10">{canAfford ? 'Buy' : 'Locked'}</span>

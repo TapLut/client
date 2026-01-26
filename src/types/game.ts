@@ -1,4 +1,4 @@
-export type TabType = 'home' | 'shop' | 'friends' | 'profile';
+export type TabType = 'home' | 'shop' | 'quests' | 'friends' | 'profile';
 
 export interface GameState {
   balance: number;

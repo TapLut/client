@@ -12,3 +12,4 @@ export { HomeTab } from './HomeTab';
 export { ShopTab } from './ShopTab';
 export { FriendsTab } from './FriendsTab';
 export { ProfileTab } from './ProfileTab';
+export { QuestsTab } from './QuestsTab';

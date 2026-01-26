@@ -14,6 +14,7 @@ import {
   ShopTab,
   FriendsTab,
   ProfileTab,
+  QuestsTab,
   OfflineEarningsModal,
   Toast,
 } from '@/components';
@@ -122,7 +123,13 @@ export default function Home() {
             Object.fromEntries(new URLSearchParams(webApp.initData))
           );
           
-          const { user: serverUser, offlineEarnings: earnings, hoursAway } = res.data;
+          const { user: serverUser, offlineEarnings: earnings, hoursAway, accessToken, refreshToken } = res.data;
+
+          // Save tokens
+          if (accessToken) {
+            localStorage.setItem('accessToken', accessToken);
+            if (refreshToken) localStorage.setItem('refreshToken', refreshToken);
+          }
           
           // Update Redux store
           dispatch(setUserData({
@@ -147,6 +154,31 @@ export default function Home() {
             setTimeAway(hoursAway ? `${Math.floor(hoursAway)}h ${Math.floor((hoursAway % 1) * 60)}m` : '0h 0m');
             setShowOfflineModal(true);
           }
+        } else if (process.env.NODE_ENV === 'development') {
+           // DEV LOGIN FALLBACK for Browser Testing
+           console.log('Trying Dev Login...');
+           const res = await api.post('/auth/dev-login');
+           const { user: serverUser, accessToken, refreshToken } = res.data;
+
+            if (accessToken) {
+                localStorage.setItem('accessToken', accessToken);
+                if (refreshToken) localStorage.setItem('refreshToken', refreshToken);
+            }
+
+            dispatch(setUserData({
+                balance: Number(serverUser.points),
+                telegramId: serverUser.telegramId,
+            }));
+            
+             setGameState(prev => ({
+                ...prev,
+                balance: Number(serverUser.points),
+                profitPerHour: Number(serverUser.profitPerHour) || 0,
+                level: serverUser.level || 1,
+                totalEarned: Number(serverUser.totalEarned) || Number(serverUser.points),
+                friendsInvited: serverUser.referralCount || 0,
+                totalReferralCoins: Number(serverUser.referralEarnings) || 0,
+              }));
         }
       } catch (err) {
         console.error('Login failed', err);
@@ -299,6 +331,9 @@ export default function Home() {
             updateGameState={updateGameState}
             onGoHome={() => setCurrentTab('home')}
           />
+        )}
+        {currentTab === 'quests' && (
+          <QuestsTab />
         )}
         {currentTab === 'friends' && (
           <FriendsTab 
